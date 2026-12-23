@@ -55,6 +55,6 @@
   "resolutions": {
     "minimatch": "11.0.10",
     "tar": "8.0.2",
-    "cross-spawn": "7.1.1"
+    "cross-spawn": "8.0.0"
   }
 }
