@@ -65,6 +65,16 @@ describe('AppShell', () => {
   });
 
   it('toggles the side nav transform when the menu button is clicked', async () => {
+    // Pin a narrow viewport: newer jsdom implements matchMedia against a 1024px window,
+    // which would otherwise put the nav in the wide (sticky, no transform) layout.
+    window.matchMedia = vi.fn().mockImplementation((query: string) => ({
+      matches: false,
+      media: query,
+      addEventListener: vi.fn(),
+      removeEventListener: vi.fn(),
+      addListener: vi.fn(),
+      removeListener: vi.fn(),
+    }));
     const user = userEvent.setup();
     renderWithProviders(<AppShell><p>body</p></AppShell>);
 
