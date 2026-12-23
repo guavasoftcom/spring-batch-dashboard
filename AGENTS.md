@@ -84,3 +84,4 @@ These apply to any agent working in this repo. Read first, then dive into the pe
 - **Adding a new endpoint** → start in `backend/AGENTS.md` (controller/service/repository pattern, JdbcTemplate-vs-JPA decision, error handling).
 - **Multi-environment routing** → `backend/AGENTS.md` "Multi-environment / dynamic datasource".
 - **Auth flow** → `backend/AGENTS.md` "Security" + `frontend/AGENTS.md` "Authenticated page pattern".
+- **Dependency updates (Renovate)** → [`docs/renovate.md`](docs/renovate.md); config in [`renovate.json`](renovate.json).

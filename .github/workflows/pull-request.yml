@@ -43,7 +43,7 @@ jobs:
 
       - name: Annotate Checkstyle results
         if: always()
-        uses: jwgmeligmeyling/checkstyle-github-action@master
+        uses: jwgmeligmeyling/checkstyle-github-action@v1.2
         with:
           path: 'backend/target/checkstyle-result.xml'
           name: Checkstyle

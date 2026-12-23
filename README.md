@@ -196,6 +196,7 @@ Each component has its own conventions doc:
 - [AGENTS.md](AGENTS.md) — repo overview, runbook, cross-cutting conventions.
 - [backend/AGENTS.md](backend/AGENTS.md) — controller/service/repository patterns, dialect strategy, dynamic datasource routing, MapStruct setup, error handling.
 - [frontend/AGENTS.md](frontend/AGENTS.md) — page/tile container conventions, shared component inventory, query-hook pattern, alias setup.
+- [docs/renovate.md](docs/renovate.md) — automated dependency updates: what Renovate tracks, PR schedule and grouping, Dependency Dashboard, setup.
 
 ## Tooling notes
 
@@ -215,7 +216,7 @@ The PR workflow ([`.github/workflows/pull-request.yml`](.github/workflows/pull-r
 1. **Backend** — Checkstyle, Surefire, JaCoCo agent, Maven package. Boots all three Testcontainers in one run so repository tests exercise every dialect; uploads Surefire + JaCoCo reports, posts a JUnit check + comment, and gates coverage at 80% via [`PavanMudigonda/jacoco-reporter`](.github/workflows/pull-request.yml) against `target/site/jacoco/jacoco.xml`.
 2. **Frontend** — lint (with ESLint annotations), `tsc -b` + Vite build, vitest with coverage, JUnit + coverage PR comments.
 
-JDK and Node setup are extracted into composite actions at [`.github/actions/setup-java`](.github/actions/setup-java/action.yml) and [`.github/actions/setup-node`](.github/actions/setup-node/action.yml) so the toolchain version lives in one place. The full per-side gate (Checkstyle + tests + package + JaCoCo, and lint + typecheck + build + coverage) lives in [`.github/actions/verify-backend`](.github/actions/verify-backend/action.yml) and [`.github/actions/verify-frontend`](.github/actions/verify-frontend/action.yml) so the release workflow runs the same checks PR review does.
+JDK and Node setup are extracted into composite actions at [`.github/actions/setup-java`](.github/actions/setup-java/action.yml) and [`.github/actions/setup-node`](.github/actions/setup-node/action.yml) so the toolchain version lives in one place. A third workflow, [`.github/workflows/renovate.yml`](.github/workflows/renovate.yml), runs self-hosted Renovate for dependency updates and validates `renovate.json` on PRs (see [docs/renovate.md](docs/renovate.md)). The full per-side gate (Checkstyle + tests + package + JaCoCo, and lint + typecheck + build + coverage) lives in [`.github/actions/verify-backend`](.github/actions/verify-backend/action.yml) and [`.github/actions/verify-frontend`](.github/actions/verify-frontend/action.yml) so the release workflow runs the same checks PR review does.
 
 ## Releases
 

@@ -1,0 +1,177 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "config:recommended",
+    ":semanticCommits",
+    ":semanticCommitTypeAll(chore)",
+    "helpers:pinGitHubActionDigestsToSemver"
+  ],
+  "ignorePresets": [
+    ":ignoreModulesAndTests"
+  ],
+  "ignorePaths": [
+    "**/node_modules/**",
+    "**/bower_components/**",
+    "**/vendor/**",
+    "**/__fixtures__/**"
+  ],
+  "timezone": "UTC",
+  "schedule": [
+    "before 6am on monday"
+  ],
+  "minimumReleaseAge": "3 days",
+  "internalChecksFilter": "strict",
+  "prConcurrentLimit": 10,
+  "prHourlyLimit": 0,
+  "vulnerabilityAlerts": {
+    "labels": [
+      "security"
+    ],
+    "schedule": [
+      "at any time"
+    ],
+    "minimumReleaseAge": null
+  },
+  "lockFileMaintenance": {
+    "enabled": true,
+    "schedule": [
+      "before 6am on the first day of the month"
+    ]
+  },
+  "postUpdateOptions": [
+    "yarnDedupeHighest"
+  ],
+  "pre-commit": {
+    "enabled": true
+  },
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": "Testcontainers images in backend tests",
+      "managerFilePatterns": [
+        "/^backend/src/test/java/.+\\.java$/"
+      ],
+      "matchStrings": [
+        "DockerImageName\\.parse\\(\"(?<depName>[^\":]+):(?<currentValue>[^\"]+)\"\\)"
+      ],
+      "datasourceTemplate": "docker"
+    }
+  ],
+  "packageRules": [
+    {
+      "description": "Boot and springdoc must move together",
+      "groupName": "spring-boot",
+      "matchPackageNames": [
+        "org.springframework.boot:**",
+        "org.springdoc:**"
+      ]
+    },
+    {
+      "groupName": "maven minor/patch",
+      "matchManagers": [
+        "maven"
+      ],
+      "matchUpdateTypes": [
+        "minor",
+        "patch"
+      ]
+    },
+    {
+      "groupName": "maven wrapper",
+      "matchManagers": [
+        "maven-wrapper"
+      ]
+    },
+    {
+      "groupName": "mui",
+      "matchPackageNames": [
+        "@mui/**",
+        "@emotion/**"
+      ]
+    },
+    {
+      "groupName": "lint",
+      "matchPackageNames": [
+        "eslint",
+        "eslint-*",
+        "@eslint/**",
+        "typescript-eslint"
+      ]
+    },
+    {
+      "groupName": "testing",
+      "matchPackageNames": [
+        "vitest",
+        "@vitest/**",
+        "jsdom",
+        "@testing-library/**"
+      ]
+    },
+    {
+      "groupName": "npm minor/patch",
+      "matchManagers": [
+        "npm"
+      ],
+      "matchUpdateTypes": [
+        "minor",
+        "patch"
+      ]
+    },
+    {
+      "description": "Hold TypeScript 7 until typescript-eslint, vite and vitest support it",
+      "matchPackageNames": [
+        "typescript"
+      ],
+      "matchUpdateTypes": [
+        "major"
+      ],
+      "enabled": false
+    },
+    {
+      "groupName": "github-actions",
+      "matchManagers": [
+        "github-actions"
+      ]
+    },
+    {
+      "description": "Stay on Node 24.x (matches .nvmrc, engines.node and setup-node); lift this to move to a newer major",
+      "matchDepNames": [
+        "node"
+      ],
+      "allowedVersions": "/^v?24(\\.|$)/"
+    },
+    {
+      "description": "JDK major bumps (Dockerfile, setup-java, pom) are opt-in via the Dependency Dashboard",
+      "groupName": "java runtime",
+      "matchPackageNames": [
+        "java",
+        "eclipse-temurin"
+      ],
+      "matchUpdateTypes": [
+        "major"
+      ],
+      "dependencyDashboardApproval": true
+    },
+    {
+      "description": "DB engine majors: compose.yaml and Testcontainers move together, opt-in only",
+      "matchPackageNames": [
+        "postgres",
+        "mysql",
+        "gvenzl/oracle-free",
+        "mcr.microsoft.com/mssql/server"
+      ],
+      "matchUpdateTypes": [
+        "major"
+      ],
+      "dependencyDashboardApproval": true
+    },
+    {
+      "description": "Only propose LTS JDKs (Temurin publishes 21, 25, 29, 33...)",
+      "matchPackageNames": [
+        "java",
+        "eclipse-temurin"
+      ],
+      "allowedVersions": "/^(?:21|25|29|33)(?:\\.|-|$)/"
+    }
+  ]
+}
