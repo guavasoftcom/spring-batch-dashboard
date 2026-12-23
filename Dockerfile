@@ -1,4 +1,4 @@
-# syntax=docker/dockerfile:1.7
+# syntax=docker/dockerfile:1.29
 
 # Runtime image for the Spring Batch Dashboard. The released JAR already
 # contains the React SPA at classpath:/static/ — the release workflow
