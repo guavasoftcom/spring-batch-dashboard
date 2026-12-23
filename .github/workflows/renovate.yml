@@ -74,6 +74,13 @@ jobs:
           app-id: ${{ secrets.RENOVATE_APP_ID }}
           private-key: ${{ secrets.RENOVATE_APP_PRIVATE_KEY }}
 
+      # Needed only so the local setup-node composite action exists on the runner;
+      # Renovate itself reads the repo through the API.
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
       - name: Set up Node
         uses: ./.github/actions/setup-node
 
