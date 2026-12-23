@@ -1,7 +1,5 @@
 package com.guavasoft.springbatch.dashboard.repository;
 
-import com.fasterxml.jackson.core.type.TypeReference;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import com.guavasoft.springbatch.dashboard.config.TimestampFormatter;
 import com.guavasoft.springbatch.dashboard.dialect.SqlDialect;
 import com.guavasoft.springbatch.dashboard.model.DurationSummary;
@@ -21,6 +19,9 @@ import org.springframework.dao.EmptyResultDataAccessException;
 import org.springframework.jdbc.core.namedparam.MapSqlParameterSource;
 import org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate;
 import org.springframework.stereotype.Repository;
+import tools.jackson.core.type.TypeReference;
+import tools.jackson.databind.ObjectMapper;
+import tools.jackson.databind.json.JsonMapper;
 
 @Repository
 @RequiredArgsConstructor
@@ -65,7 +66,7 @@ public class StepExecutionRepositoryCustomImpl implements StepExecutionRepositor
     private static final String END_COL = "se.end_time";
 
     private static final TypeReference<Map<String, Object>> CONTEXT_MAP_TYPE = new TypeReference<>() { };
-    private static final ObjectMapper OBJECT_MAPPER = new ObjectMapper();
+    private static final ObjectMapper OBJECT_MAPPER = JsonMapper.builder().build();
     private static final String UNPARSEABLE_CONTEXT_KEY = "raw";
 
     // Whitelist keyed by the public sort-field name; values are *raw column expressions*.
