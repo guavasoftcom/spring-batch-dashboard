@@ -33,7 +33,7 @@ public class TestcontainersConfiguration {
 
     @Bean
     PostgreSQLContainer postgresContainer() {
-        return new PostgreSQLContainer(DockerImageName.parse("postgres:latest"))
+        return new PostgreSQLContainer(DockerImageName.parse("postgres:18"))
             .withCopyFileToContainer(
                 MountableFile.forHostPath("db/init-postgresql/01-schema.sql"),
                 "/docker-entrypoint-initdb.d/01-schema.sql")
